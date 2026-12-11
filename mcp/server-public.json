@@ -1,0 +1,17 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "app.nomadpoint/travel-facts",
+  "description": "No-auth: save a planned trip as a claimable itinerary, visa rules per passport, Schengen 90/180",
+  "version": "1.1.2",
+  "websiteUrl": "https://nomadpoint.app/schengen-calculator",
+  "repository": {
+    "url": "https://github.com/eladkishon/nomadpoint-skills",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://nomadpoint.app/mcp-public"
+    }
+  ]
+}

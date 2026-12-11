@@ -1,0 +1,17 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "app.nomadpoint/nomadpoint",
+  "description": "Travel intelligence: plan trips and track visa days per traveller across 39,601 entry rules",
+  "version": "1.0.3",
+  "websiteUrl": "https://nomadpoint.app",
+  "repository": {
+    "url": "https://github.com/eladkishon/nomadpoint-skills",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://nomadpoint.app/mcp"
+    }
+  ]
+}
