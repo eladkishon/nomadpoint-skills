@@ -1,0 +1,10 @@
+{
+  "name": "nomadpoint",
+  "version": "1.0.0",
+  "description": "Travel intelligence: visa rules for any passport, Schengen 90/180 day counts, and NomadPoint trip planning.",
+  "mcpServers": {
+    "nomadpoint-travel-facts": { "httpUrl": "https://nomadpoint.app/mcp-public" },
+    "nomadpoint": { "httpUrl": "https://nomadpoint.app/mcp" }
+  },
+  "contextFileName": "GEMINI.md"
+}
