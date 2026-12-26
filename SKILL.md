@@ -53,6 +53,19 @@ A **journey** is one trip. It is built from:
 ### Delete
 `delete_stay(stay_id)`, `delete_flight(flight_id)`, `delete_accommodation(accommodation_id)`, `delete_activity(activity_id)`.
 
+### Everything else the app does
+- **Sharing:** `add_journey_traveller`, `update_journey_member`, `update_journey_sharing`, `get_journey_share_link`, `set_item_travellers`.
+- **Notes and saved places:** `create_note`, `create_saved_place`, and their `update_` / `delete_`.
+- **Flights:** `search_flights` (real schedules, so look a flight up instead of asking for its times), `get_flight_status`, `get_flight_insights`, `set_departure_plan`, `create_flight_share_link`.
+- **Borders:** `get_entry_requirements`, `set_entry_requirement_done`, `get_visa_status`, `list_visa_statuses`, `get_travel_history`, `create_visa`, `add_passport`, `create_document`.
+- **Planning:** `suggest_destinations`, `get_city_info`, `get_weather`, `list_public_holidays`, `convert_currency`.
+- **Money:** `create_expense`, `list_expenses`, `set_budget`, `get_budget`.
+- **Bookings by email and calendar:** `get_forwarding_address`, `list_forwarded_emails`, `place_forwarded_email`, `get_calendar_feed`, `sync_google_calendar`.
+- **Friends:** `list_friends`, `get_friend_trips`, `search_people`, `invite_friend`, `create_friend_link`.
+- **Profile:** `get_me`, `update_profile`, `update_preferences`, `get_travel_stats`, `update_visited_countries`, `update_wishlist`, `update_notification_settings`, phone numbers and saved addresses.
+
+Ask first before anything another person will notice: an invite, adding someone to a trip, removing them.
+
 ## Conventions (get these right)
 
 - **Datetimes are ISO-8601**, e.g. `2026-08-01T14:30:00Z`.
