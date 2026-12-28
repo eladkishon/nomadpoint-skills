@@ -1,9 +1,0 @@
-{
-  "client_id": "https://raw.githubusercontent.com/eladkishon/nomadpoint-skills/elad/project-thread-yy7hsp/sign-in-test/agent.json",
-  "client_name": "NomadPoint test agent",
-  "jwks_uri": "https://raw.githubusercontent.com/eladkishon/nomadpoint-skills/elad/project-thread-yy7hsp/sign-in-test/jwks.json",
-  "redirect_uris": ["http://127.0.0.1/cb"],
-  "grant_types": ["authorization_code", "refresh_token"],
-  "response_types": ["code"],
-  "token_endpoint_auth_method": "private_key_jwt"
-}
