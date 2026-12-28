@@ -129,7 +129,7 @@ falling back to their home timezone. Quiet hours: the quiet hours they set (defa
 
 | # | Routine | Cron (local) | Runs when |
 |---|---------|--------------|-----------|
-| 4.0 | Onboarding | once | first run, or the token changed |
+| 4.0 | Onboarding | once | first run, or after signing in again |
 | 4.1 | Morning brief | `30 7 * * *` | daily |
 | 4.2 | Inbox sweep | `0 */2 * * *` | daily, if inbox access |
 | 4.3 | Gap and legality scan | `0 9 * * *` | daily |
@@ -270,7 +270,7 @@ NomadPoint wins and you update the ledger.
 ## 7. Failure handling
 
 - NomadPoint unreachable or 401: retry once after 5 minutes, then message the owner one line ("I
-  can't reach NomadPoint; the access token may have been revoked") and pause writes. Never queue
+  can't reach NomadPoint; you may need to sign in again") and pause writes. Never queue
   writes to replay blind later without re-reading first.
 - A write that returns an error: re-read the item; don't retry an unknown state. Report it in the
   next digest.
