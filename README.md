@@ -14,7 +14,7 @@ This installs the skill into `.claude/skills/` (add `--global` for `~/.claude/sk
 
 Add `https://nomadpoint.app/mcp` as an MCP server (custom connector) and sign in with your
 NomadPoint account. It uses OAuth, so you never copy a token. The NomadPoint app shows the same
-steps under Settings → Claude & ChatGPT.
+steps under Settings → AI Agents.
 
 ## Travel agent
 

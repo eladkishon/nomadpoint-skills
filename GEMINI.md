@@ -11,9 +11,9 @@ NomadPoint is the user's travel planner. This skill teaches you to read and edit
 
 These tools only exist once the NomadPoint MCP server is connected. If you don't see tools named `list_journeys` / `get_journey`, tell the user:
 
-> Open **NomadPoint → Settings → Integrations → Claude / MCP**, tap **Copy prompt for Claude**, and paste it here.
+> Add `https://nomadpoint.app/mcp` as an MCP server (a custom connector in Claude or ChatGPT), then sign in with your NomadPoint account when it asks.
 
-That prompt adds the MCP server (an HTTP server at `https://nomadpoint.app/mcp` with a personal `Bearer np_mcp_…` token) and installs this skill.
+The server uses OAuth. Never ask the user for an API key or token. In Claude Code, run `claude mcp add --transport http nomadpoint https://nomadpoint.app/mcp`, then have the user run `/mcp` to sign in. Connecting needs NomadPoint Pro.
 
 ## No account yet: hand over a plan
 
