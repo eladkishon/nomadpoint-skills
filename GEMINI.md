@@ -13,7 +13,7 @@ These tools only exist once the NomadPoint MCP server is connected. If you don't
 
 > Add `https://nomadpoint.app/mcp` as an MCP server (a custom connector in Claude or ChatGPT), then sign in with your NomadPoint account when it asks.
 
-The server uses OAuth. Never ask the user for an API key or token. In Claude Code, run `claude mcp add --transport http nomadpoint https://nomadpoint.app/mcp`, then have the user run `/mcp` to sign in. Connecting needs NomadPoint Pro.
+The server uses OAuth. Never ask the user for an API key or token. In Claude Code, run `claude mcp add --transport http nomadpoint https://nomadpoint.app/mcp`, then have the user run `/mcp` to sign in. Connecting is free for the first 7 days, then it needs NomadPoint Pro.
 
 ## No account yet: hand over a plan
 
