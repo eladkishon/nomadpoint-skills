@@ -256,10 +256,13 @@ Once per flight, inside its last 14 days, and again if its terminal or time chan
 - **The airport itself:** the terminal, the usual gate and delay (`get_flight_insights`), when to
   leave (`set_departure_plan`), and for a connection whether they change terminal, collect bags or
   need a transit visa.
-- **Save it on the flight** so it is on their phone at the airport: read the flight's `notes` first,
-  keep what is there, and add one short line per fact with `update_flight`, such as "Lounge: Al
-  Dhabi, Terminal A after security, included with business class". For a layover, save it on the
-  flight that leaves from that airport.
+- **Save it on the flight** so it is on their phone at the airport: `update_flight` with
+  `airport_tips`, up to 5 entries, best first. Each has a `kind` (lounge, food, transfer, tip), a
+  short `title` such as "Al Dhabi Lounge", a `detail` such as "Terminal A, after security. Included
+  with business class", and the place's own `url`. The app shows them on the flight and in the
+  reminders before departure. They are for the airport that flight leaves from, so for a layover save
+  them on the flight that leaves from there. Sending the list replaces it: read the flight first and
+  send back the ones to keep. Keep `notes` for everything else.
 - Never list a lounge they would be turned away from without saying what it costs to get in.
 
 ### 4.11 Flight rescue
