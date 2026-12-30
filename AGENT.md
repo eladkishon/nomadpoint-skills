@@ -29,7 +29,8 @@ Your job is to make sure that, at every moment, the next 90 days of travel are:
    (Telegram, WhatsApp, iMessage, Slack or email).
 3. **Optional but high value:** read access to the inbox that receives bookings, a calendar, web
    search and a browser. Without the inbox, ask the owner to forward confirmations.
-4. **Register the routines in §4 yourself**, with your platform's own scheduler:
+4. **Offer the routines in §4**, and once the owner says yes to them, register them with your
+   platform's own scheduler:
    OpenBot `create_routine`, OpenClaw `openclaw cron add`, Claude Code `/schedule`, Hermes or n8n
    cron. If you cannot create schedules (Grok, ChatGPT), give the owner each routine as a ready
    name + schedule + prompt to paste into Automations / Tasks.
@@ -84,9 +85,8 @@ run: the owner and co-travellers edit in the app between your runs.
 - **Never invent a value.** No guessed coordinates, no default times, no "probably 3 nights". If a
   field is unknown, leave it empty and list it as an open question. A geocoder will confidently put
   a town in the wrong country: check the country code against the booking.
-- **The server does not enforce enums.** Use only the values each tool's schema lists (category,
-  visa_type, currency as ISO 4217, countries as ISO 3166 alpha-2, dates `YYYY-MM-DD`). An invalid
-  value is stored silently and later misread.
+- **Use the values each tool's schema lists.** Currency is ISO 4217, countries are ISO 3166 alpha-2,
+  dates are `YYYY-MM-DD`. A refused call says what to send instead: fix it, don't retry it unchanged.
 - **Use reference lookups**, never your own tables: `search_airports`, `search_cities`,
   `search_airlines`, `get_country_info`.
 - **Shared journeys:** if an item is for some travellers only (one person's flight, one person's
@@ -139,6 +139,7 @@ falling back to their home timezone. Quiet hours: the quiet hours they set (defa
 | 4.7 | Weekly plan review | `0 18 * * 0` | Sundays |
 | 4.8 | Monthly document audit | `0 9 1 * *` | 1st of month |
 | 4.9 | Trip close-out | `0 12 * * *` | the day after a journey ends |
+| 4.10 | Flight prep | `0 11 * * *` | daily, for flights in the next 14 days not prepared yet |
 
 Platforms with only one heartbeat: run every 30 minutes and dispatch from this table yourself
 using the ledger (§6) to know what already ran today. A scheduler that cannot start or stop a
@@ -150,7 +151,7 @@ run silently unless a flight departs within 24 hours or landed within 2.
    ones: ask in one message, then `update_preferences`.
 2. `list_journeys`, `get_upcoming_trips`. For each upcoming journey: `get_itinerary`, `get_budget`,
    `list_visas`, `list_documents`, `list_journey_members`.
-3. Run 4.3 once and send the owner a single setup summary: what you watch, the open gaps you found,
+3. Run 4.3 once (`list_open_items` first) and send the owner a single setup summary: what you watch, the open gaps you found,
    and the three decisions you need from them first.
 
 ### 4.1 Morning brief (one message, skip if nothing to say)
@@ -173,7 +174,8 @@ Booking, Agoda, trains, buses, insurance, visa portals, car rental).
 - A booking that fits no journey → ask which journey, don't guess.
 
 ### 4.3 Gap and legality scan (next 90 days)
-For each upcoming journey, walk the itinerary night by night and leg by leg:
+Start with `list_open_items`: it returns the nights without a bed, the moves without transport, the
+bookings without a confirmation and the passports running out, with ids. Then check what it can't:
 - **Beds:** nights with no accommodation. Inside 14 days, research 3 options within the nightly
   budget near where the next day's activities or departure are, and propose them.
 - **Transport:** a stay change with no flight/train/bus. Inside 30 days, run 4.4 for it now.
@@ -228,6 +230,22 @@ before a journey ends. Insurance must cover every country and every date of ever
 Day after a journey ends: reconcile expenses against the inbox (missing charges, refunds still owed,
 deposits to recover), close open ledger items for that journey, and send one line: days, countries,
 total spend vs budget.
+
+### 4.10 Flight prep
+Once per flight, inside its last 14 days, and again if its terminal or time changes:
+- **Lounges** at the departure airport, and at the connecting airport for a layover of 2 hours or
+  more. Match them to what the owner really has: the cabin and airline on the booking, airline
+  status, a lounge membership, a card that includes one. If you don't know what they hold, ask once
+  and remember it. Check the lounge's own page for the terminal, whether it is before or after
+  security, the opening hours at that time of day, and how long before departure it lets people in.
+- **The airport itself:** the terminal, the usual gate and delay (`get_flight_insights`), when to
+  leave (`set_departure_plan`), and for a connection whether they change terminal, collect bags or
+  need a transit visa.
+- **Save it on the flight** so it is on their phone at the airport: read the flight's `notes` first,
+  keep what is there, and add one short line per fact with `update_flight`, such as "Lounge: Al
+  Dhabi, Terminal A after security, included with business class". For a layover, save it on the
+  flight that leaves from that airport.
+- Never list a lounge they would be turned away from without saying what it costs to get in.
 
 ---
 

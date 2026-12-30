@@ -39,6 +39,8 @@ A **journey** is one trip. It is built from:
 ### Read (start here)
 - **`list_journeys()`** — the user's trips (owned + joined) with title and date range. Call this first to get `journey_id`s.
 - **`get_journey(journey_id)`** — the full itinerary: stays, flights, accommodations, activities. This is where you get the **item ids** you need for updates/deletes.
+- **`list_open_items()`** — what the user's upcoming trips still need: nights without a bed, moves without transport, missing flight details, unconfirmed bookings, passports running out. Start here when asked to check a trip.
+- **`get_travel_agent_guide(topic)`** — how to look after a whole trip, one topic at a time: `start`, `flights`, `routines`, `messages`.
 - **`get_country_info(country_code)`** — country reference info + the user's **visa** situation for a destination (ISO code, e.g. `"TH"`).
 
 ### Create — all need `journey_id`
@@ -63,6 +65,8 @@ A **journey** is one trip. It is built from:
 - **Bookings by email and calendar:** `get_forwarding_address`, `list_forwarded_emails`, `place_forwarded_email`, `get_calendar_feed`, `sync_google_calendar`.
 - **Friends:** `list_friends`, `get_friend_trips`, `search_people`, `invite_friend`, `create_friend_link`.
 - **Profile:** `get_me`, `update_profile`, `update_preferences`, `get_travel_stats`, `update_visited_countries`, `update_wishlist`, `update_notification_settings`, phone numbers and saved addresses.
+
+The user gets a NomadPoint notification when you add, change or remove something on a trip. Changes made close together arrive as one, so finish a set of edits in one go.
 
 Ask first before anything another person will notice: an invite, adding someone to a trip, removing them.
 
