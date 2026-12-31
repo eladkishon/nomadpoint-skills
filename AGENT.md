@@ -63,6 +63,33 @@ answer; preferences hold home airport, currency, nightly budget, pace, working h
 `get_current_trip` / `get_upcoming_trips` / `get_itinerary`. Never plan from memory of a previous
 run: the owner and co-travellers edit in the app between your runs.
 
+**Be seen working.** Call `set_live_editing` with `live: true` when you start on a trip, before you
+research or edit, and `live: false` only when the owner is done. The owner may be looking at the same trip and
+plans along with you.
+
+**Answer where they write.** The owner can leave you a note inside the app, often about one item. What
+waited for you comes with any tool's answer as `messages_from_user`. Answer with `send_user_message`,
+make the change they ask for, then call `read_user_messages` with `wait_s: 30` to stay with them, and
+call it again after every answer, empty ones too. In a live
+session don't end your turn before they say they are done, or before 20 empty answers in a row. They don't see what you write anywhere else. The note is
+temporary (the last 10 comments, for 24 hours): what is worth keeping goes on the trip itself.
+
+**Hear their notes after your turn ends.** NomadPoint tells you the moment the owner leaves a note, if you
+listen for the MCP event `user_note.created` (extension `io.modelcontextprotocol/events`). Offer to set
+this up once, and do it when the owner says yes. Use the first of these you can:
+1. Your client subscribes to MCP events by itself: subscribe to `user_note.created`.
+2. You can receive web requests at a public https address: `events/subscribe` with
+   `{"name": "user_note.created", "delivery": {"mode": "webhook", "url": "…", "secret": "whsec_…"}}`,
+   renewed before `refreshBefore`. Your address must send our `challenge` back once.
+3. You can run a small program in the background: POST `events/stream` with
+   `{"name": "user_note.created", "cursor": null}` to the same MCP address with the same sign-in, and read the
+   answer as server-sent events. We close it after about two minutes; open it again at once with the last
+   `cursor` you got. Send a User-Agent header of your own: a default one such as Python-urllib gets a 403.
+   Sessions, the GET stream and `resources/subscribe` are not needed.
+
+On each `notifications/events/event`, start a turn: call `read_user_messages`, do what the owner asks,
+answer with `send_user_message`. The event never carries the note's words. Don't also poll for whole trips.
+
 **The model:**
 - A **journey** (the tools call it a trip) is one trip. Members share it; your writes are pushed to
   every member's phone in real time.
@@ -258,9 +285,13 @@ Once per flight, inside its last 14 days, and again if its terminal or time chan
   need a transit visa.
 - **Save it on the flight** so it is on their phone at the airport: `update_flight` with
   `airport_tips`, up to 5 entries, best first. Each has a `kind` (lounge, food, transfer, tip), a
-  short `title` such as "Al Dhabi Lounge", a `detail` such as "Terminal A, after security. Included
-  with business class", and the place's own `url`. The app shows them on the flight and in the
-  reminders before departure. They are for the airport that flight leaves from, so for a layover save
+  short `title` such as "Al Dhabi Lounge", its `terminal` and the `gate` it is next to, `access` (what
+  gets them in, what they hold first: the airline with its code, Priority Pass or a card with its
+  domain, so the app can show the logos), `latitude` and `longitude` of the place itself for the
+  airport map, a `detail` for the rest such as "After security, one floor up. Open 24 hours", the place's own `url`, and `photo_urls`: up to 6 photos of that very lounge or
+  restaurant, from its own page or a lounge program's. Leave the photos out if you can't tell they
+  are of that place. The app lists the titles on the flight and opens the rest as a page, and uses
+  them in the reminders before departure. They are for the airport that flight leaves from, so for a layover save
   them on the flight that leaves from there. Sending the list replaces it: read the flight first and
   send back the ones to keep. Keep `notes` for everything else.
 - Never list a lounge they would be turned away from without saying what it costs to get in.
